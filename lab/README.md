@@ -57,7 +57,7 @@ market-simulator → Kafka (market.ticks)
               chart-api → dashboard (Lightweight Charts)
 ```
 
-Documentación completa en [`../docs/`](../docs/). Diagrama de componentes: [`../docs/diagrama-aplicacion.md`](../docs/diagrama-aplicacion.md).
+Diagramas de arquitectura en [`../diagrams/`](../diagrams/). Vista general: [`../diagrams/00-arquitectura-general.md`](../diagrams/00-arquitectura-general.md).
 
 ## Requisitos
 
@@ -108,7 +108,7 @@ Los alumnos completan `TODO` marcados en:
 - `web/dashboard/src/chart.ts` — Ejercicio 5
 - `web/dashboard/src/main.ts` — Ejercicio 6
 
-Ver [`../docs/ejercicios.md`](../docs/ejercicios.md).
+Los enunciados detallados se entregan en el curso; los puntos de entrada son los archivos listados arriba.
 
 ## Troubleshooting
 

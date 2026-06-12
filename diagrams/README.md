@@ -13,4 +13,4 @@ Diagramas Mermaid para explicar la arquitectura y el uso de cada tecnología del
 | [06-llm-ollama.md](./06-llm-ollama.md) | Capa de IA generativa |
 | [07-lightweight-charts.md](./07-lightweight-charts.md) | Dashboard frontend |
 
-Documentación relacionada: [../docs/diagrama-aplicacion.md](../docs/diagrama-aplicacion.md)
+Documentación del lab: [../lab/README.md](../lab/README.md)

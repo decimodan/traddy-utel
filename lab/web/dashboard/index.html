@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Traddy — Resumen de mercado</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-header">
+        <h1>Resumen de mercado</h1>
+        <div class="currency-switch" role="group" aria-label="Moneda de visualización">
+          <button type="button" class="currency-btn active" data-currency="USD">USD</button>
+          <button type="button" class="currency-btn" data-currency="MXN">MXN</button>
+        </div>
+      </header>
+
+      <main class="market-grid">
+        <section class="card detail-card">
+          <!-- Cabecera activo -->
+          <div class="detail-header">
+            <div class="detail-identity">
+              <div class="icon-stack">
+                <div id="hero-icon" class="asset-icon large">₿</div>
+                <span id="hero-rank" class="rank-badge">#1</span>
+              </div>
+              <div>
+                <h2 id="hero-name" class="detail-name">Bitcoin</h2>
+                <div class="detail-meta">
+                  <span id="hero-pair" class="pair-label">BTCUSD</span>
+                  <span class="meta-sep">·</span>
+                  <span id="hero-exchange" class="exchange-label">Binance</span>
+                  <span class="live-dot" title="Datos en vivo">●</span>
+                </div>
+              </div>
+            </div>
+            <div class="detail-price-block">
+              <div class="price-row">
+                <span id="hero-price" class="detail-price">—</span>
+                <span id="hero-change-abs" class="change-abs up">—</span>
+                <span id="hero-change" class="change-pct up">—</span>
+              </div>
+              <p id="hero-updated" class="updated-at"></p>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <nav class="detail-tabs">
+            <button class="tab active" type="button">Resumen</button>
+            <button class="tab disabled" type="button" disabled>Noticias</button>
+            <button class="tab disabled" type="button" disabled>Datos técnicos</button>
+            <button class="tab disabled" type="button" disabled>Mercados</button>
+          </nav>
+
+          <!-- Toolbar gráfico -->
+          <div class="chart-toolbar">
+            <div class="chart-mode">
+              <button class="mode-btn active" type="button">Precio</button>
+              <button class="mode-btn disabled" type="button" disabled>Capitalización</button>
+            </div>
+            <div class="chart-actions">
+              <button class="action-btn" type="button" id="fit-chart" title="Ajustar">⤢</button>
+            </div>
+          </div>
+
+          <div id="chart" class="chart-container"></div>
+
+          <!-- Rangos temporales -->
+          <div id="range-bar" class="range-bar"></div>
+
+          <!-- Panel IA -->
+          <details class="ai-panel" id="ai-panel" open>
+            <summary>Análisis IA (pipeline en tiempo real)</summary>
+            <div class="pipeline-toolbar">
+              <span class="pipeline-toolbar-label">Actualizar cada</span>
+              <div id="pipeline-interval-bar" class="pipeline-interval-bar">
+                <button type="button" class="pipeline-interval-btn" data-interval="10">10 s</button>
+                <button type="button" class="pipeline-interval-btn active" data-interval="30">30 s</button>
+                <button type="button" class="pipeline-interval-btn" data-interval="60">60 s</button>
+              </div>
+              <span id="pipeline-last-update" class="pipeline-last-update"></span>
+            </div>
+            <div class="pipeline-signal-row">
+              <div id="signal-badge" class="signal-badge hold">HOLD</div>
+              <p id="signal-metrics" class="signal-metrics"></p>
+            </div>
+            <p id="brief-summary" class="brief-summary">Esperando señales del pipeline...</p>
+            <p id="brief-disclaimer" class="disclaimer"></p>
+            <div class="signal-history-block">
+              <div class="signal-history-header">
+                <h4 class="signal-history-title">Historial de señales</h4>
+                <button type="button" class="signal-history-clear" id="signal-history-clear">Borrar historial</button>
+              </div>
+              <p id="signal-history-status" class="signal-history-status"></p>
+              <ul id="signal-history" class="signal-history"></ul>
+            </div>
+            <details class="prompt-editor" id="prompt-editor">
+              <summary>Editor de prompts LLM</summary>
+              <p class="prompt-hint">
+                Variables en user prompt:
+                <code>{{symbol}}</code> <code>{{type}}</code> <code>{{rsi}}</code>
+                <code>{{price}}</code> <code>{{sma_fast}}</code> <code>{{sma_slow}}</code> <code>{{trend}}</code>
+              </p>
+              <label class="prompt-label" for="prompt-system">System prompt</label>
+              <textarea id="prompt-system" class="prompt-textarea" rows="7"></textarea>
+              <label class="prompt-label" for="prompt-user">User prompt (plantilla)</label>
+              <textarea id="prompt-user" class="prompt-textarea" rows="8"></textarea>
+              <div class="prompt-actions">
+                <button type="button" class="prompt-btn primary" id="prompt-save">Guardar</button>
+                <button type="button" class="prompt-btn" id="prompt-reset">Restaurar default</button>
+                <button type="button" class="prompt-btn" id="prompt-test">Probar con última señal</button>
+              </div>
+              <p id="prompt-status" class="prompt-status"></p>
+              <div id="prompt-test-result" class="prompt-test-result hidden"></div>
+            </details>
+          </details>
+
+          <details class="portfolio-panel" id="portfolio-panel" open>
+            <summary>Cartera simulada ($100)</summary>
+            <p class="portfolio-desc">
+              Compra o vende al precio simulado del pipeline · También opera automáticamente con señales BUY/SELL
+            </p>
+            <div id="portfolio-stats" class="portfolio-stats"></div>
+            <div class="portfolio-actions">
+              <button type="button" class="portfolio-btn buy" id="portfolio-buy">Comprar</button>
+              <button type="button" class="portfolio-btn sell" id="portfolio-sell">Vender</button>
+              <button type="button" class="portfolio-btn" id="portfolio-reset">Reiniciar a $100</button>
+            </div>
+            <p id="portfolio-status" class="portfolio-status"></p>
+            <div class="signal-history-block">
+              <div class="signal-history-header">
+                <h4 class="signal-history-title">Operaciones ejecutadas</h4>
+                <button type="button" class="signal-history-clear" id="portfolio-trades-clear">Borrar operaciones</button>
+              </div>
+              <ul id="portfolio-trades" class="signal-history portfolio-trades"></ul>
+            </div>
+          </details>
+        </section>
+
+        <aside class="card sidebar-card">
+          <h3 class="sidebar-title">Principales criptomonedas</h3>
+          <ul id="crypto-list" class="crypto-list"></ul>
+          <a href="#" class="sidebar-link" id="refresh-link">Actualizar datos ›</a>
+        </aside>
+      </main>
+
+      <footer class="page-footer">
+        <small>Contenido educativo — no asesoramiento financiero. Datos vía Binance API.</small>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

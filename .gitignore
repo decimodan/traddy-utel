@@ -1,0 +1,12 @@
+.DS_Store
+*.log
+
+# Lab runtime / secrets
+lab/.dev/
+lab/.env
+lab/logs/
+lab/bin/
+
+# Dashboard
+lab/web/dashboard/node_modules/
+lab/web/dashboard/dist/

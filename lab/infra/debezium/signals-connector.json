@@ -1,0 +1,19 @@
+{
+  "name": "traddy-signals-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "traddy",
+    "database.password": "traddy",
+    "database.dbname": "traddy",
+    "topic.prefix": "db",
+    "schema.include.list": "public",
+    "table.include.list": "public.signals",
+    "plugin.name": "pgoutput",
+    "publication.name": "dbz_publication",
+    "slot.name": "debezium_signals",
+    "snapshot.mode": "initial"
+  }
+}
